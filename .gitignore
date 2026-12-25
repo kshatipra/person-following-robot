@@ -1,0 +1,10 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+.pixi/
+build/
+install/
+log/
+.DS_Store
+.vscode/

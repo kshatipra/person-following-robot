@@ -1,0 +1,15 @@
+[workspace]
+authors = ["kshatipra <pratikshapendse10@gmail.com>"]
+channels = ['robostack-jazzy', 'conda-forge']
+name = "person-tracking"
+platforms = ['osx-arm64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+ros-jazzy-ros-base = ">=0.11.0,<0.12"
+compilers = ">=2.0.0,<3"
+cmake = ">=4.5.1,<5"
+ninja = ">=1.13.2,<2"
+colcon-common-extensions = ">=0.3.0,<0.4"
