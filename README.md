@@ -2,7 +2,9 @@
 
 A small ROS 2 project in C++. A robot looks around with a LiDAR, finds a person and follows them, staying about a metre behind. It runs in a simple simulator, so you don't need a real robot.
 
-![The path of the person and the robot](docs/drive.png)
+![The robot follows a person through a room](docs/drive.gif)
+
+One drive in the simulator, four times faster than real time.
 
 ## How it works
 
@@ -33,16 +35,21 @@ ros2 launch person_tracker demo.launch.py
 
 Use `setup.bash` if your shell is bash. Every two seconds you should see the distance to the person. Stop it with Ctrl+C.
 
-To draw the picture above from your own run:
+To make the clip above from your own run (needs `matplotlib`, `numpy` and `pillow`):
 
 ```
 ros2 launch person_tracker demo.launch.py log_file:=drive.csv
+python3 scripts/animate_drive.py drive.csv
 python3 scripts/plot_drive.py drive.csv
 ```
+
+The second script draws the plot below.
 
 Tests: `colcon test && colcon test-result --verbose`
 
 ## Why is the distance 1.7 m and not 1 m?
+
+![The path and the distance over time](docs/drive.png)
 
 The follower only uses proportional control. To drive at the person's walking speed of 0.5 m/s it needs an error of 0.5 m, so it always lags behind. The remaining 0.17 m is there because the LiDAR sees the front of the person, not the middle. An integral part would remove the lag.
 
